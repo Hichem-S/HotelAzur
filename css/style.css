@@ -1,0 +1,501 @@
+/* =========================================================
+   Hôtel Azur - feuille de style personnelle
+   1. Variables et base      6. Tableau comparatif
+   2. En-tête et navigation  7. Page Suite
+   3. Boutons                8. Services
+   4. Accueil                9. Galerie
+   5. Cartes                10. Formulaires et contact
+                            11. Pied de page
+                            12. Media queries
+   ========================================================= */
+
+/* ---------- 1. Variables et base ---------- */
+:root {
+  --marine: #0B3C5D;
+  --bleu-clair: #E8F1F8;
+  --dore: #C9A227;
+  --dore-fonce: #B38E1C;
+  --texte: #333333;
+  --blanc: #FFFFFF;
+
+  --titre: "Playfair Display", Georgia, serif;
+  --corps: "Poppins", Arial, sans-serif;
+
+  --arrondi: 14px;
+  --ombre: 0 4px 16px rgba(11, 60, 93, 0.12);
+}
+
+body {
+  font-family: var(--corps);
+  color: var(--texte);
+  background-color: var(--blanc);
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--titre);
+  color: var(--marine);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: 2.75rem; }
+h2 { font-size: 2rem; margin-bottom: 1rem; }
+h3 { font-size: 1.4rem; }
+
+p { max-width: 70ch; }
+
+img { max-width: 100%; }
+
+main a:not(.btn) { color: var(--marine); }
+
+/* Contour visible pour la navigation au clavier */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--dore);
+  outline-offset: 3px;
+}
+
+/* Largeur maximale du contenu, centrée */
+.contenu {
+  width: min(1140px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section { padding-block: 4rem; }
+.section-bleue { background-color: var(--bleu-clair); }
+
+/* Haut des pages intérieures */
+.intro-page { padding-block: 3.5rem 0.5rem; }
+.intro-page p { font-size: 1.1rem; margin-bottom: 0; }
+
+/* ---------- 2. En-tête et navigation (Flexbox) ---------- */
+.entete { background-color: var(--marine); }
+
+.entete .contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.logo {
+  font-family: var(--titre);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--blanc);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo svg { width: 38px; height: 22px; }
+
+.menu ul {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  padding-block: 0.4rem;
+  color: var(--blanc);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] { border-bottom-color: var(--dore); }
+
+/* La case à cocher ouvre le menu sur téléphone (voir media queries) */
+.menu-case, .menu-bouton { display: none; }
+
+/* ---------- 3. Boutons (composant Bootstrap, couleurs de la charte) ---------- */
+.btn {
+  --bs-btn-padding-x: 1.4rem;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-border-radius: 8px;
+  --bs-btn-font-weight: 500;
+}
+
+.btn-dore {
+  --bs-btn-color: var(--marine);
+  --bs-btn-bg: var(--dore);
+  --bs-btn-border-color: var(--dore);
+  --bs-btn-hover-color: var(--marine);
+  --bs-btn-hover-bg: #DDB73D;
+  --bs-btn-hover-border-color: #DDB73D;
+  --bs-btn-active-color: var(--marine);
+  --bs-btn-active-bg: var(--dore-fonce);
+  --bs-btn-active-border-color: var(--dore-fonce);
+}
+
+.btn-marine {
+  --bs-btn-color: var(--marine);
+  --bs-btn-border-color: var(--marine);
+  --bs-btn-hover-color: var(--blanc);
+  --bs-btn-hover-bg: var(--marine);
+  --bs-btn-hover-border-color: var(--marine);
+  --bs-btn-active-color: var(--blanc);
+  --bs-btn-active-bg: var(--marine);
+}
+
+.btn-blanc {
+  --bs-btn-color: var(--blanc);
+  --bs-btn-border-color: var(--blanc);
+  --bs-btn-hover-color: var(--marine);
+  --bs-btn-hover-bg: var(--blanc);
+  --bs-btn-active-color: var(--marine);
+  --bs-btn-active-bg: var(--blanc);
+}
+
+.boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- 4. Accueil ---------- */
+/* Jumbotron : refait en CSS, la classe n'existe plus dans Bootstrap 5.
+   Le dégradé marine garde le texte lisible sur n'importe quelle photo. */
+.banniere {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(11, 60, 93, 0.92) 0%, rgba(11, 60, 93, 0.72) 38%, rgba(11, 60, 93, 0) 68%),
+    url("../images/accueil-banniere.jpg") center / cover;
+}
+
+.banniere h1 {
+  color: var(--blanc);
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  max-width: 11ch;
+}
+
+.banniere p {
+  color: var(--blanc);
+  font-size: 1.15rem;
+  max-width: 42ch;
+  margin-block: 1.25rem 2rem;
+}
+
+/* Texte à gauche, diaporama à droite */
+.presentation {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.carousel {
+  border-radius: var(--arrondi);
+  overflow: hidden;
+  box-shadow: var(--ombre);
+}
+
+.carousel-item img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.carousel-control-prev, .carousel-control-next {
+  background: linear-gradient(90deg, rgba(11, 60, 93, 0.35), transparent);
+}
+.carousel-control-next { transform: scaleX(-1); }
+.carousel-control-next .carousel-control-next-icon { transform: scaleX(-1); }
+
+.titre-et-lien {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.titre-et-lien h2 { margin: 0; }
+.titre-et-lien a { font-weight: 500; }
+
+.avis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+.avis blockquote { margin: 0; }
+.avis blockquote p {
+  font-family: var(--titre);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--marine);
+}
+.avis footer { font-size: 0.9rem; }
+
+/* ---------- 5. Cartes (composant Card) ---------- */
+.grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+.grille-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: var(--arrondi);
+  --bs-card-inner-border-radius: var(--arrondi);
+  --bs-card-spacer-x: 1.5rem;
+  --bs-card-spacer-y: 1.4rem;
+  color: var(--texte);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+/* Le cadre coupe l'image quand elle grossit au survol */
+.cadre { overflow: hidden; }
+
+.cadre img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;          /* même format pour toutes les cartes */
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.card:hover .cadre img { transform: scale(1.04); }
+
+.card-title { color: var(--marine); }
+.card-body { display: flex; flex-direction: column; }
+.card-body .boutons { margin-top: auto; }
+
+.prix { color: var(--marine); font-size: 1.35rem; font-weight: 600; }
+.prix-dt { display: block; font-size: 1rem; font-weight: 500; color: var(--texte); }
+.prix small { font-size: 0.9rem; font-weight: 400; color: var(--texte); }
+
+.nom-et-prix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin-bottom: 0.5rem;
+}
+.nom-et-prix h2, .nom-et-prix h3 { font-size: 1.5rem; margin: 0; }
+.nom-et-prix .prix { margin: 0; }
+
+/* ---------- 6. Tableau comparatif ---------- */
+.tableau { overflow-x: auto; }
+
+.tableau table { width: 100%; min-width: 720px; border-collapse: collapse; }
+
+.tableau th, .tableau td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  text-align: left;
+  border-bottom: 1px solid rgba(11, 60, 93, 0.2);
+}
+.tableau th { color: var(--marine); font-weight: 600; }
+
+.note { margin: 1rem 0 0; font-size: 0.9rem; }
+
+/* ---------- 7. Page Suite ---------- */
+.detail {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.reserver-suite {
+  background-color: var(--bleu-clair);
+  border-radius: var(--arrondi);
+  padding: 2rem;
+}
+.reserver-suite .prix { font-size: 2.2rem; line-height: 1.2; }
+
+.equipements {
+  columns: 2;
+  column-gap: 2rem;
+  padding-left: 1.1rem;
+  margin: 0;
+}
+.equipements li { margin-bottom: 0.5rem; break-inside: avoid; }
+.equipements li::marker { color: var(--dore); }
+
+/* ---------- 8. Services ---------- */
+.services { display: grid; gap: 2rem; }
+
+.service {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+}
+.service .cadre img { height: 100%; }
+.service .card-body { justify-content: center; padding: 2rem 2.5rem; }
+.service .boutons { margin-top: 0.5rem; }
+
+.horaires { margin: 0 0 1rem; }
+.horaires div { display: flex; gap: 1rem; padding-block: 0.3rem; }
+.horaires dt { min-width: 10rem; color: var(--marine); font-weight: 500; }
+.horaires dd { margin: 0; }
+
+/* ---------- 9. Galerie ---------- */
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+.photo {
+  padding: 0;
+  border: 0;
+  border-radius: var(--arrondi);
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+  box-shadow: var(--ombre);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.photo:hover img { transform: scale(1.05); }
+
+.modal-content { border: 0; border-radius: var(--arrondi); overflow: hidden; }
+.modal-title { font-size: 1.4rem; }
+.modal-photo img { display: block; width: 100%; }
+
+/* ---------- 10. Formulaires et contact ---------- */
+.formulaire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.25rem;
+}
+.champ { display: flex; flex-direction: column; min-width: 0; }
+.champ-large { grid-column: 1 / -1; }
+
+.champ label { font-weight: 500; color: var(--marine); margin-bottom: 0.3rem; }
+
+.champ input, .champ select {
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.85rem;
+  font: inherit;
+  color: var(--texte);
+  background-color: var(--blanc);
+  border: 1px solid #7C93A3;
+  border-radius: 8px;
+}
+.champ input[readonly] { background-color: var(--bleu-clair); }
+
+.contact {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+.contact address { margin-bottom: 1.5rem; }
+
+.carte {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: var(--arrondi);
+  background-color: var(--bleu-clair);
+}
+
+/* L'alerte est cachée. L'envoi d'un formulaire mène à
+   contact.html#confirmation : la règle :target la rend alors visible. */
+#confirmation { display: none; scroll-margin-top: 1.5rem; margin-top: 2rem; }
+#confirmation:target { display: block; }
+#confirmation p { margin: 0; max-width: none; }
+
+/* ---------- 11. Pied de page ---------- */
+.pied { background-color: var(--marine); color: var(--blanc); padding-block: 3rem 1.5rem; }
+
+.pied-colonnes {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 2rem;
+}
+.pied h2 { color: var(--blanc); font-size: 1.2rem; margin-bottom: 0.75rem; }
+.pied a { color: var(--blanc); }
+.pied a:hover { color: var(--dore); }
+.pied ul { list-style: none; margin: 0; padding: 0; }
+.pied address { margin: 0; }
+
+.copyright {
+  max-width: none;
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.875rem;
+}
+
+/* ---------- 12. Media queries ---------- */
+/* Tablette */
+@media (max-width: 991px) {
+  .presentation, .detail, .contact { grid-template-columns: 1fr; gap: 2rem; }
+  .grille-3 { gap: 1rem; }
+  .card { --bs-card-spacer-x: 1.1rem; }
+  .avis { grid-template-columns: 1fr; gap: 1.75rem; }
+  .banniere {
+    background:
+      linear-gradient(90deg, rgba(11, 60, 93, 0.9) 0%, rgba(11, 60, 93, 0.75) 60%, rgba(11, 60, 93, 0.15) 100%),
+      url("../images/accueil-banniere.jpg") 65% center / cover;
+  }
+  .menu ul { gap: 1.1rem; }
+  .menu a { font-size: 0.95rem; }
+  .service .card-body { padding: 1.5rem; }
+}
+
+/* Téléphone */
+@media (max-width: 767px) {
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.65rem; }
+  .section { padding-block: 2.75rem; }
+  .intro-page { padding-block: 2.25rem 0; }
+
+  /* Menu : le bouton coche la case, la case cochée affiche les liens */
+  .entete .contenu { flex-wrap: wrap; }
+  .menu-case {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .menu-bouton {
+    display: block;
+    color: var(--blanc);
+    border: 1px solid var(--blanc);
+    border-radius: 8px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+  }
+  .menu-case:focus-visible + .menu-bouton { outline: 3px solid var(--dore); outline-offset: 3px; }
+  .menu { display: none; width: 100%; padding-top: 0.75rem; }
+  .menu-case:checked ~ .menu { display: block; }
+  .menu ul { flex-direction: column; gap: 0; }
+  .menu a { padding-block: 0.7rem; font-size: 1rem; }
+  .menu a[aria-current="page"] { border-bottom-color: transparent; color: #E9CD6B; }
+
+  .banniere {
+    min-height: 70vh;
+    background:
+      linear-gradient(rgba(11, 60, 93, 0.78), rgba(11, 60, 93, 0.6)),
+      url("../images/accueil-banniere.jpg") 72% center / cover;
+  }
+
+  .grille-3, .grille-2, .service { grid-template-columns: 1fr; }
+  .galerie { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .photo:first-child { grid-column: 1 / -1; }
+  .pied-colonnes { grid-template-columns: 1fr; }
+  .equipements { columns: 1; }
+  .horaires dt { min-width: 8rem; }
+}
+
+@media (max-width: 420px) {
+  .formulaire { grid-template-columns: 1fr; }
+}
+
+/* Moins d'animations si l'utilisateur l'a demandé dans son système */
+@media (prefers-reduced-motion: reduce) {
+  .cadre img, .photo img, .menu a { transition: none; }
+  .card:hover .cadre img, .photo:hover img { transform: none; }
+}

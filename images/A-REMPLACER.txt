@@ -1,0 +1,25 @@
+Les images de ce dossier sont des illustrations provisoires.
+Remplacez-les par des photos libres de droits en gardant EXACTEMENT le même nom
+de fichier (.jpg) : aucune ligne de code n'est à changer.
+Format conseillé : 1200 x 800 px (1920 x 1080 px pour accueil-banniere.jpg).
+Adaptez ensuite les textes alt si la photo montre autre chose.
+
+accueil-banniere.jpg          https://unsplash.com/s/photos/seaside-hotel
+hotel-facade.jpg              https://unsplash.com/s/photos/hotel-facade
+hotel-hall.jpg                https://unsplash.com/s/photos/hotel-reception
+hotel-piscine.jpg             https://unsplash.com/s/photos/hotel-pool
+plage-matin.jpg               https://unsplash.com/s/photos/empty-beach
+plage-transats.jpg            https://unsplash.com/s/photos/beach-umbrellas
+plage-coucher-soleil.jpg      https://unsplash.com/s/photos/beach-sunset
+restaurant-salle.jpg          https://unsplash.com/s/photos/restaurant-interior
+restaurant-terrasse.jpg       https://unsplash.com/s/photos/restaurant-terrace-sea
+restaurant-petit-dejeuner.jpg https://unsplash.com/s/photos/hotel-breakfast
+chambre-standard.jpg          https://unsplash.com/s/photos/hotel-room
+chambre-deluxe.jpg            https://unsplash.com/s/photos/hotel-room-balcony
+chambre-suite.jpg             https://unsplash.com/s/photos/hotel-suite
+chambre-familiale.jpg         https://unsplash.com/s/photos/family-hotel-room
+suite-salon.jpg               https://unsplash.com/s/photos/hotel-living-room
+suite-bain.jpg                https://unsplash.com/s/photos/hotel-bathroom
+suite-terrasse.jpg            https://unsplash.com/s/photos/sea-view-terrace
+service-spa.jpg               https://unsplash.com/s/photos/spa-massage
+service-navette.jpg           https://unsplash.com/s/photos/shuttle-bus
