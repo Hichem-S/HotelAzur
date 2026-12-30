@@ -1,0 +1,21 @@
+Photos gratuites Unsplash (licence : https://unsplash.com/license), recadrées.
+
+accueil-banniere.jpg : https://images.unsplash.com/photo-1793102469195-3116285cc6c4
+chambre-deluxe.jpg : https://images.unsplash.com/photo-1798625577611-488837e1b111
+chambre-familiale.jpg : https://images.unsplash.com/photo-1737517302831-e7b8a8eaa97c
+chambre-standard.jpg : https://images.unsplash.com/photo-1631049421450-348ccd7f8949
+chambre-suite.jpg : https://images.unsplash.com/photo-1796152479329-a67bfb9752af
+hotel-facade.jpg : https://images.unsplash.com/photo-1681490443267-7f94208f36ef
+hotel-hall.jpg : https://images.unsplash.com/photo-1758448500688-3ababa93fd67
+hotel-piscine.jpg : https://images.unsplash.com/photo-1688578731898-f2ae07db8ecf
+plage-coucher-soleil.jpg : https://images.unsplash.com/photo-1499347012290-22f170e98303
+plage-matin.jpg : https://images.unsplash.com/photo-1499880318430-6f9265d72eb1
+plage-transats.jpg : https://images.unsplash.com/photo-1723823722283-3ad0770fd3a4
+restaurant-petit-dejeuner.jpg : https://images.unsplash.com/photo-1704283735270-f973e7e9c14e
+restaurant-salle.jpg : https://images.unsplash.com/photo-1650338031221-ba71d1178d43
+restaurant-terrasse.jpg : https://images.unsplash.com/photo-1783970864508-e8fc2e479bec
+service-navette.jpg : https://images.unsplash.com/photo-1787028331201-75a0abb8ab0e
+service-spa.jpg : https://images.unsplash.com/photo-1797328046902-74a56b7eee6b
+suite-bain.jpg : https://images.unsplash.com/photo-1717497043540-d45bf85e5d38
+suite-salon.jpg : https://images.unsplash.com/photo-1798621832598-abf9ed47c863
+suite-terrasse.jpg : https://images.unsplash.com/photo-1790276319448-628568d49421
